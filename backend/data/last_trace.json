@@ -1,0 +1,67 @@
+{
+  "prompt": "MOVIE",
+  "planner_reasoning": [
+    "Planner started task at 1763971217.9815106",
+    "Ran Research Agent",
+    "Ran Impact Agent",
+    "Ran Developer Agent",
+    "Total time: 0.97s"
+  ],
+  "result": {
+    "research": {
+      "agent": "Research Agent",
+      "summary": "Climate change research focuses on mitigation, adaptation, and impacts across sectors.",
+      "related": [],
+      "source": "sample",
+      "confidence": 0.5
+    },
+    "impact": {
+      "agent": "Impact Agent",
+      "insight": "Predicted development_score with R2=-0.843. Top features: [('education_index', np.float64(0.539724201604033)), ('health_index', np.float64(0.46027579839596694))].",
+      "desc": {
+        "education_index": {
+          "count": 6.0,
+          "mean": 0.7283333333333332,
+          "std": 0.10778064142816496,
+          "min": 0.6,
+          "25%": 0.6625,
+          "50%": 0.71,
+          "75%": 0.78,
+          "max": 0.9
+        },
+        "health_index": {
+          "count": 6.0,
+          "mean": 0.6749999999999999,
+          "std": 0.12144957801491119,
+          "min": 0.5,
+          "25%": 0.6125,
+          "50%": 0.675,
+          "75%": 0.7375,
+          "max": 0.85
+        },
+        "development_score": {
+          "count": 6.0,
+          "mean": 68.83333333333333,
+          "std": 14.005951116102993,
+          "min": 50.0,
+          "25%": 61.25,
+          "50%": 67.5,
+          "75%": 76.0,
+          "max": 90.0
+        }
+      },
+      "source": "education_demo.csv",
+      "confidence": -0.843
+    },
+    "developer": {
+      "agent": "Developer Agent",
+      "snippet": "\n# Auto-generated visualization snippet (matplotlib)\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv('backend/data/education_demo.csv')  # ensure the file exists\n# Example: plot first two numeric columns\ncols = df.select_dtypes(include=['number']).columns[:2]\ndf.plot(x=cols[0], y=cols[1], kind='scatter')\nplt.title('Auto visualization')\nplt.savefig('auto_viz.png')\nprint('Saved auto_viz.png')\n",
+      "confidence": 0.7
+    },
+    "agent_chain": [
+      "research",
+      "impact",
+      "developer"
+    ]
+  }
+}

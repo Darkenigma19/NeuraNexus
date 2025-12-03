@@ -1,0 +1,9 @@
+Flask>=2.0
+flask-cors
+requests
+networkx
+pandas
+scikit-learn
+matplotlib
+python-dotenv
+pytest

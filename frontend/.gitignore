@@ -1,0 +1,29 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+.env
+.backend-venv/
+
+# Node
+node_modules/
+dist/
+.env.local
+
+# logs and data
+backend/logs/
+backend/data/graph.json
+backend/data/agent_memory.json
+backend/data/last_trace.json
+backend/data/*.csv
+
+# system
+.DS_Store
+.vscode/
+.idea/
+
+# build artifacts
+*.zip
